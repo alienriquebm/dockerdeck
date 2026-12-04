@@ -11,7 +11,7 @@
 
 import streamDeck, {
 	SingletonAction,
-	type DialAction,
+	type Action,
 	type DidReceiveSettingsEvent,
 	type KeyAction,
 	type WillAppearEvent,
@@ -62,7 +62,7 @@ export abstract class BaseContainerAction<
 		this.lastStatus.delete(ev.action.id);
 	}
 
-	protected restart(source: DialAction<TSettings> | KeyAction<TSettings>, settings: TSettings): void {
+	protected restart(source: Action<TSettings>, settings: TSettings): void {
 		// Stream Deck+ dials are not supported yet; only standard keys render a status face.
 		if (!source.isKey()) {
 			return;

@@ -8,7 +8,7 @@
 import streamDeck, {
 	action,
 	SingletonAction,
-	type DialAction,
+	type Action,
 	type DidReceiveSettingsEvent,
 	type KeyAction,
 	type KeyDownEvent,
@@ -80,10 +80,7 @@ export class ComposeStackAction extends SingletonAction<ComposeActionSettings> {
 		);
 	}
 
-	private restart(
-		source: DialAction<ComposeActionSettings> | KeyAction<ComposeActionSettings>,
-		settings: ComposeActionSettings,
-	): void {
+	private restart(source: Action<ComposeActionSettings>, settings: ComposeActionSettings): void {
 		if (!source.isKey()) {
 			return;
 		}
